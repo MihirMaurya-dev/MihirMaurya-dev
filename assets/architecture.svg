@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="440" role="img" aria-label="End-to-End Cloud and DevSecOps Delivery Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060311"/>
+      <stop offset="50%" stop-color="#100622"/>
+      <stop offset="100%" stop-color="#04010B"/>
+    </linearGradient>
+
+    <linearGradient id="archAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9D4EDD"/>
+      <stop offset="50%" stop-color="#00FF66"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+
+    <pattern id="archGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#9D4EDD" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E5FF"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00FF66"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9D4EDD"/>
+    </marker>
+  </defs>
+
+  <style>
+    @keyframes flowDash {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .flow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.4s linear infinite;
+    }
+    .mono {
+      font-family: 'Fira Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+    .sans {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+  </style>
+
+  <!-- Base Frame -->
+  <rect width="1200" height="440" rx="16" fill="url(#archBg)"/>
+  <rect width="1200" height="440" rx="16" fill="url(#archGrid)"/>
+  <rect x="1" y="1" width="1198" height="438" rx="15" fill="none" stroke="#7B2CBF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M 28 1.5 L 1172 1.5" stroke="url(#archAccent)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Header Bar -->
+  <text x="44" y="38" fill="#00E5FF" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.2">END-TO-END CLOUD &amp; DEVSECOPS DELIVERY BLUEPRINT</text>
+  <text x="1156" y="38" text-anchor="end" fill="#94A3B8" class="mono" font-size="11">SECRETLESS OIDC · IMMUTABLE TFPLAN · ZERO-TRUST</text>
+  <line x1="44" y1="52" x2="1156" y2="52" stroke="#7B2CBF" stroke-opacity="0.25" stroke-width="1"/>
+
+  <!-- COLUMN 1: AUTHOR & SHIFT-LEFT -->
+  <g transform="translate(44, 68)">
+    <rect width="290" height="236" rx="12" fill="#130829" fill-opacity="0.88" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="14" y="14" width="262" height="24" rx="5" fill="#220E47"/>
+    <text x="24" y="30" fill="#D8B4FE" class="mono" font-size="11" font-weight="700" letter-spacing="0.8">01 · AUTHOR &amp; PRE-COMMIT</text>
+
+    <g transform="translate(14, 52)">
+      <rect width="262" height="52" rx="8" fill="#1B0D36" stroke="#7B2CBF" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="14" y="22" fill="#FFFFFF" class="sans" font-size="13" font-weight="700">Modular Terraform / OpenTofu</text>
+      <text x="14" y="40" fill="#94A3B8" class="mono" font-size="10.5">for_each Subnets · Decoupled Roots</text>
+    </g>
+
+    <g transform="translate(14, 114)">
+      <rect width="262" height="52" rx="8" fill="#1B0D36" stroke="#7B2CBF" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="14" y="22" fill="#FFFFFF" class="sans" font-size="13" font-weight="700">Shift-Left Pre-Commit Hooks</text>
+      <text x="14" y="40" fill="#94A3B8" class="mono" font-size="10.5">Gitleaks · TFLint · terraform fmt</text>
+    </g>
+
+    <g transform="translate(14, 176)">
+      <rect width="262" height="44" rx="8" fill="#120926" stroke="#9D4EDD" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="14" y="19" fill="#E9D5FF" class="mono" font-size="11" font-weight="600">PR Change Detection Matrix</text>
+      <text x="14" y="34" fill="#94A3B8" class="mono" font-size="10">tj-actions/changed-files (**/*.tf)</text>
+    </g>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="336" y1="186" x2="378" y2="186" stroke="#9D4EDD" stroke-width="2" class="flow" marker-end="url(#arrowPurple)"/>
+
+  <!-- COLUMN 2: SECRETLESS CI/CD GATES -->
+  <g transform="translate(382, 68)">
+    <rect width="366" height="236" rx="12" fill="#061912" fill-opacity="0.88" stroke="#00FF66" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="14" y="14" width="338" height="24" rx="5" fill="#0A2E1F"/>
+    <text x="24" y="30" fill="#00FF66" class="mono" font-size="11" font-weight="700" letter-spacing="0.8">02 · CI/CD SECURITY &amp; FINOPS GATES</text>
+
+    <g transform="translate(14, 52)">
+      <rect width="338" height="50" rx="8" fill="#092419" stroke="#00FF66" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="21" fill="#FFFFFF" class="sans" font-size="13" font-weight="700">OIDC Workload Identity Federation</text>
+      <text x="14" y="38" fill="#94A3B8" class="mono" font-size="10.5">Secretless Auth · GitHub Actions / Azure DevOps</text>
+    </g>
+
+    <g transform="translate(14, 112)">
+      <rect width="338" height="52" rx="8" fill="#092419" stroke="#00FF66" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="21" fill="#FFFFFF" class="sans" font-size="13" font-weight="700">Multi-Engine SAST &amp; Secret Scan</text>
+      <text x="14" y="39" fill="#94A3B8" class="mono" font-size="10.5">Checkov CIS · tfsec · Trivy · TruffleHog</text>
+    </g>
+
+    <g transform="translate(14, 174)">
+      <rect width="338" height="46" rx="8" fill="#1F1507" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="14" y="20" fill="#FDE68A" class="sans" font-size="12.5" font-weight="700">FinOps &amp; Production Approval Gate</text>
+      <text x="14" y="36" fill="#CBD5E1" class="mono" font-size="10">Infracost · Azure Prices API · Immutable tfplan</text>
+    </g>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="750" y1="186" x2="792" y2="186" stroke="#00FF66" stroke-width="2" class="flow" marker-end="url(#arrowGreen)"/>
+
+  <!-- COLUMN 3: ZERO-TRUST AZURE RUNTIME -->
+  <g transform="translate(796, 68)">
+    <rect width="360" height="236" rx="12" fill="#061729" fill-opacity="0.88" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="14" y="14" width="332" height="24" rx="5" fill="#0A2847"/>
+    <text x="24" y="30" fill="#00E5FF" class="mono" font-size="11" font-weight="700" letter-spacing="0.8">03 · ZERO-TRUST AZURE RUNTIME</text>
+
+    <g transform="translate(14, 52)">
+      <rect width="332" height="52" rx="8" fill="#092138" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="21" fill="#FFFFFF" class="sans" font-size="13" font-weight="700">Central Hub VNet (10.0.0.0/16)</text>
+      <text x="14" y="39" fill="#94A3B8" class="mono" font-size="10.5">Azure Firewall · Bastion · Key Vault Private EP</text>
+    </g>
+
+    <g transform="translate(14, 114)">
+      <rect width="332" height="52" rx="8" fill="#092138" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="21" fill="#FFFFFF" class="sans" font-size="13" font-weight="700">Isolated Spokes (Dev 10.1 · Prod 10.2)</text>
+      <text x="14" y="39" fill="#94A3B8" class="mono" font-size="10.5">VNet Peering · NAT GW · PaaS Service Endpoints</text>
+    </g>
+
+    <g transform="translate(14, 176)">
+      <rect width="332" height="44" rx="8" fill="#07192B" stroke="#0078D4" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="14" y="19" fill="#BAE6FD" class="mono" font-size="11" font-weight="600">Decoupled Remote State Backend</text>
+      <text x="14" y="34" fill="#94A3B8" class="mono" font-size="10">Azure Blob Storage · Lease Locking · Zero Drift</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM: AUTONOMOUS SRE FEEDBACK LOOP -->
+  <g transform="translate(44, 326)">
+    <rect width="1112" height="88" rx="12" fill="#0B1124" fill-opacity="0.92" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1.2"/>
+    <text x="20" y="24" fill="#00E5FF" class="mono" font-size="11" font-weight="700" letter-spacing="0.9">04 · AUTONOMOUS SRE &amp; SELF-HEALING GITOPS LOOP</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(20, 36)">
+      <rect width="230" height="38" rx="7" fill="#121C38" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="23" fill="#F8FAFC" class="mono" font-size="11" font-weight="600">Prometheus &amp; Alert Webhooks</text>
+    </g>
+    <line x1="254" y1="55" x2="294" y2="55" stroke="#00E5FF" stroke-width="1.8" class="flow" marker-end="url(#arrowCyan)"/>
+
+    <!-- Step 2 -->
+    <g transform="translate(300, 36)">
+      <rect width="220" height="38" rx="7" fill="#121C38" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="14" y="23" fill="#F8FAFC" class="mono" font-size="11" font-weight="600">MCP Protocol Server Host</text>
+    </g>
+    <line x1="524" y1="55" x2="564" y2="55" stroke="#00E5FF" stroke-width="1.8" class="flow" marker-end="url(#arrowCyan)"/>
+
+    <!-- Step 3 -->
+    <g transform="translate(570, 36)">
+      <rect width="235" height="38" rx="7" fill="#121C38" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="14" y="23" fill="#F8FAFC" class="mono" font-size="11" font-weight="600">LangGraph Anomaly Triage</text>
+    </g>
+    <line x1="809" y1="55" x2="849" y2="55" stroke="#00FF66" stroke-width="1.8" class="flow" marker-end="url(#arrowGreen)"/>
+
+    <!-- Step 4 -->
+    <g transform="translate(855, 36)">
+      <rect width="237" height="38" rx="7" fill="#072216" stroke="#00FF66" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="14" y="23" fill="#00FF66" class="mono" font-size="11" font-weight="700">Automated GitOps Remediation PR</text>
+    </g>
+  </g>
+
+  <!-- Vertical Feedback Arrow from Runtime -> SRE Loop and SRE PR -> CI Gates -->
+  <path d="M 976 304 L 976 324" stroke="#00E5FF" stroke-width="1.8" class="flow" marker-end="url(#arrowCyan)"/>
+  <path d="M 620 326 L 620 308" stroke="#00FF66" stroke-width="1.8" class="flow" marker-end="url(#arrowGreen)"/>
+</svg>
